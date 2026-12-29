@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <form id="myForm">
+    <input type="text" name="name" placeholder="Your name">
+    <input type="text" name="age" placeholder="Your age">
+    <button type="submit">Send</button>
+    <p id="msg"></p>
+  </form>
+
+  <script>
+    const form = document.getElementById("myForm");
+    const msg = document.getElementById("msg");
+
+    form.addEventListener("submit", (e) => {
+      const name = form.elements["name"].value.trim();
+      const age = Number(form.elements["age"].value);
+      const ok = age >= 1 && age <= 120;
+
+      if (name === "") {
+        e.preventDefault();
+        msg.textContent = "Name is required";
+      } else if (!ok) {
+        e.preventDefault();
+        msg.textContent = "Enter a valid age";
+      } else {
+        msg.textContent = "";   // I added this: clears old errors
+      }
+    });
+  </script>
+</body>
+</html>
