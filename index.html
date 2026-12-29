@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Selecting Elements</title>
+</head>
+<body>
+  <h1 id="intro">Introduction</h1>
+
+  <p class="note">First note</p>
+  <p class="note">Second note</p>
+  <p>Normal paragraph</p>
+
+  <input type="email" name="email" placeholder="Your email">
+
+  <ul>
+    <li>HTML</li>
+    <li>CSS</li>
+    <li>JavaScript</li>
+  </ul>
+
+  <script>
+    // 1. The one element with id "intro" (the h1)
+    console.log(document.getElementById("intro"));
+
+    // 2. All elements with class "note" (2 paragraphs)
+    console.log(document.getElementsByClassName("note"));
+
+    // 3. All elements with name="email" (the input)
+    console.log(document.getElementsByName("email"));
+
+    // 4. All <p> tags (3 paragraphs)
+    console.log(document.getElementsByTagName("p"));
+
+    // 5. First match of the CSS selector #intro (the h1)
+    console.log(document.querySelector("#intro"));
+
+    // 6. All matches of the CSS selector .note (2 paragraphs)
+    console.log(document.querySelectorAll(".note"));
+
+    // Select all list items, then color each one blue
+    const items = document.querySelectorAll("li");
+    items.forEach(li => li.style.color = "blue");
+  </script>
+</body>
+</html>
