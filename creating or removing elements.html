@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    .done { text-decoration: line-through; color: gray; }
+  </style>
+</head>
+<body>
+  <ul id="list"></ul>
+
+  <script>
+    const list = document.querySelector("#list");   // 1. find the list
+    const li = document.createElement("li");        // 2. create a new <li>
+    li.textContent = "Study JavaScript";            // 3. put text in it
+    list.append(li);                                // 4. add it to the list
+
+    // 5. click an item to mark or unmark it
+    list.addEventListener("click", (e) => {
+      if (e.target.tagName === "LI") {
+        e.target.classList.toggle("done");
+      }
+    });
+
+    // 6. double-click an item to delete it
+    list.addEventListener("dblclick", (e) => {
+      if (e.target.tagName === "LI") {
+        e.target.remove();
+      }
+    });
+    --------------------------------------------
+    li.textContent = "<b>Study</b>";  // shows: <b>Study</b>
+li.innerHTML = "<b>Study</b>";    // shows: Study (in bold)
+  </script>
+</body>
+</html>
