@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <button id="buttonId">Click me</button>
+
+  <form id="myForm">
+    <input type="text" placeholder="Your name">
+    <button type="submit">Send</button>
+  </form>
+
+  <script>
+    // 1. Select the button
+    const btn = document.getElementById("buttonId");
+
+    // 2. First handler: make the text red
+    btn.addEventListener("click", () => {
+      btn.style.color = "red";
+    });
+
+    // 3. Second handler: show a message
+    btn.addEventListener("click", () => {
+      alert("button clicked!");
+    });
+
+    // 4. Handle the form
+    const form = document.getElementById("myForm");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();   // don't reload the page
+      console.log("Form submitted");
+    });
+    -------------
+    btn.onclick = () => alert("Hi");                        // only one handler
+btn.addEventListener("click", () => alert("Hi"));       // many handlers (recommended)
+  </script>
+  
+</body>
+</html>
