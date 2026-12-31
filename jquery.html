@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>jQuery Example</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 30px; }
+    .highlight { background-color: yellow; font-weight: bold; }
+    #box { width: 200px; padding: 20px; margin-top: 10px; background-color: lightblue; }
+  </style>
+</head>
+<body>
+  <h1>jQuery Example</h1>
+
+  <p>This paragraph gets the highlight class.</p>
+
+  <ul>
+    <li>HTML</li>
+    <li>CSS</li>
+    <li>JavaScript</li>
+  </ul>
+
+  <input type="text" value="Hello jQuery">
+  <br><br>
+
+  <button id="btn">Show / Hide Box</button>
+  <div id="box">I slide up and down!</div>
+
+  <!-- Load jQuery first -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+  <!-- Then your own script -->
+  <script>
+    $(document).ready(function () {
+      $("li").css("background-color", "pink");
+      $("p").addClass("highlight");
+      $("#btn").on("click", function () {
+        $("#box").slideToggle(500);
+      });
+      console.log($("input").val());
+    });
+  </script>
+</body>
+</html>
