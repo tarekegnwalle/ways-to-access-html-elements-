@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>APIs: JSON and Fetch</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 30px; }
+    button { padding: 8px 16px; margin-right: 8px; cursor: pointer; }
+    pre { background: #f4f4f4; color: #111; padding: 15px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Working with APIs</h1>
+
+  <button id="get">Get posts</button>
+  <button id="post">Send a post</button>
+  <pre id="output">Click a button.</pre>
+
+  <script>
+    const url = "https://jsonplaceholder.typicode.com/posts";
+    const output = document.getElementById("output");
+
+    // GET: read data
+    document.getElementById("get").addEventListener("click", async () => {
+      output.textContent = "Loading...";
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(res.status);
+        const posts = await res.json();
+        // show only the first 3 posts
+        output.textContent = JSON.stringify(posts.slice(0, 3), null, 2);
+      } catch (err) {
+        output.textContent = "Failed: " + err.message;
+      }
+    });
+
+    // POST: send data
+    document.getElementById("post").addEventListener("click", async () => {
+      output.textContent = "Sending...";
+      try {
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ title: "Hi", body: "JS" })
+        });
+        if (!res.ok) throw new Error(res.status);
+        const newPost = await res.json();
+        output.textContent = JSON.stringify(newPost, null, 2);
+      } catch (err) {
+        output.textContent = "Failed: " + err.message;
+      }
+    });
+  </script>
+</body>
+</html>
