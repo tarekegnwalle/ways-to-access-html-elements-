@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asynchronous JavaScript</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 30px; }
+    button { padding: 8px 16px; cursor: pointer; }
+    li { font-size: 18px; margin: 6px 0; }
+  </style>
+</head>
+<body>
+  <h1>Asynchronous JavaScript</h1>
+
+  <button id="run">Run code</button>
+  <ol id="output"></ol>
+
+  <script>
+    const button = document.getElementById("run");
+    const output = document.getElementById("output");
+
+    // Show a message on the page and in the console
+    function show(message) {
+      console.log(message);
+      const li = document.createElement("li");
+      li.textContent = message;
+      output.append(li);
+    }
+
+    button.addEventListener("click", () => {
+      output.innerHTML = "";   // clear the old output
+
+      show("task1");
+      setTimeout(() => show("task2"), 0);
+      show("task3");
+    });
+  </script>
+</body>
+</html>
